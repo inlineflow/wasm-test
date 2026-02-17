@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>WebAssembly Sample: Pure C</title>
+</head>
+
+<body style="background:#CCCCCC">
+  <h1 style="text-align:center">WebAssembly Sample: Pure C</h1>
+  <hr style="border:0;border-bottom:1px dashed gray;margin:10px 0">
+  <div id="wa_log">Loading...<br>Started<br>square(2): 4<br>square(3): 9<br></div>
+  <script type="text/javascript">
+    var WA =
+    {
+      module: 'output.wasm',
+      print: function (text) {
+        document.getElementById('wa_log').innerHTML += text.replace(/\n/g, "<br>");
+      },
+      error: function (code, msg) {
+        document.getElementById('wa_log').innerHTML += '<div style="text-align:center;background-color:#FFF;color:#000;padding:1.5em;width:540px;margin:2em auto">' + {
+          BOOT: 'Error during startup. Your browser might not support WebAssembly. Please update it to the latest version.',
+          CRASH: 'The program crashed.',
+          MEM: 'The program ran out of memory.',
+        }[code] + '<br><br>(' + msg + ')</div>';
+      },
+      started: function () {
+        WA.print('Started\n');
+        WA.print('square(2): ' + WA.asm.square(2) + '\n');
+        WA.print('square(3): ' + WA.asm.square(3) + '\n');
+      },
+    };
+  </script>
+  <script type="text/javascript" src="loader.js"></script>
+  <script type="text/javascript" src="../showsource.js" data-source="main.c"></script>
+  <hr style="border:0;border-bottom:1px dashed gray;margin:10px 0">Download source <a href="main.c">main.c</a> (License:
+  <a href="http://unlicense.org/" target="_blank">Public Domain/Unlicense</a>)<pre id="srcmain.c"
+    style="background:#222;padding:5px;border:2px solid #888;color:#AAA"><span class="typ">int</span><span class="pln">
+      square</span><span class="pun">(</span><span class="typ">int</span><span class="pln"> num</span><span
+      class="pun">)</span><span class="pln">
+    </span><span class="pun">{</span><span class="pln">
+    </span><span class="kwd">return</span><span class="pln"> num </span><span class="pun">*</span><span class="pln">
+      num</span><span class="pun">;</span><span class="pln">
+    </span><span class="pun">}</span></pre>
+  <link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/google/code-prettify/master/styles/sunburst.css">
+  <script src="https://cdn.rawgit.com/google/code-prettify/master/loader/prettify.js"></script>
+
+
+</body>
+
+</html>
